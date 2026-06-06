@@ -1,6 +1,4 @@
 terraform {
-  backend "local" {
-    path = "terraform.tfstate"
-  }
+  # Backend can be configured later when you want remote state.
 }
 

@@ -84,7 +84,7 @@ flowchart LR
 | File | Purpose |
 |---|---|
 | `provider.tf` | AWS provider and provider version |
-| `backend.tf` | Local Terraform state backend |
+| `backend.tf` | Backend placeholder for future remote state |
 | `var.tf` | Input variables |
 | `main.tf` | All AWS networking resources |
 | `outputs.tf` | Output values after apply |
