@@ -84,7 +84,7 @@ flowchart LR
 | File | Purpose |
 |---|---|
 | `provider.tf` | AWS provider and provider version |
-| `backend.tf` | Backend placeholder for future remote state |
+| `backend.tf` | S3 remote backend for Terraform state |
 | `var.tf` | Input variables |
 | `main.tf` | All AWS networking resources |
 | `outputs.tf` | Output values after apply |
@@ -129,13 +129,34 @@ aws configure
 ## SECTION 2: Clone This Repo
 
 ```bash
-git clone REPO_URL_HERE
-cd REPO_FOLDER_NAME
+git clone https://github.com/devopsmate7/VPC-project-complete-networking-using-Terraform.git
+cd VPC-project-complete-networking-using-Terraform
 ```
 
 ---
 
-## SECTION 3: Initialize Terraform
+## SECTION 3: Create/Update S3 Backend Bucket
+
+This project uses S3 backend for Terraform state.
+
+In `backend.tf`, update the bucket name if needed:
+
+```hcl
+terraform {
+  backend "s3" {
+    bucket  = "devopsmate7-terraform-state-bucket"
+    key     = "vpc-complete-networking/terraform.tfstate"
+    region  = "us-east-1"
+    encrypt = true
+  }
+}
+```
+
+Before running `terraform init`, make sure this S3 bucket already exists in AWS.
+
+---
+
+## SECTION 4: Initialize Terraform
 
 Run this once:
 
@@ -145,7 +166,7 @@ terraform init
 
 ---
 
-## SECTION 4: Run for Dev Environment
+## SECTION 5: Run for Dev Environment
 
 Validate:
 
@@ -167,7 +188,7 @@ terraform apply -var-file=env/dev.tfvars
 
 ---
 
-## SECTION 5: Run for Prod Environment
+## SECTION 6: Run for Prod Environment
 
 Plan for prod:
 
@@ -194,7 +215,7 @@ Both use the same Terraform code. Only variable values change.
 
 ---
 
-## SECTION 6: Destroy Resources
+## SECTION 7: Destroy Resources
 
 Destroy dev:
 

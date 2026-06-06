@@ -1,4 +1,9 @@
 terraform {
-  # Backend can be configured later when you want remote state.
+  backend "s3" {
+    bucket  = "devopsmate7-terraform-state-bucket"
+    key     = "vpc-complete-networking/terraform.tfstate"
+    region  = "us-east-1"
+    encrypt = true
+  }
 }
 
